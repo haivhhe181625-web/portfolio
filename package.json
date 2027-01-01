@@ -1,0 +1,1 @@
+{"name":"portfolio","private":true,"type":"module","scripts":{"build":"node build.mjs"},"devDependencies":{"esbuild":"0.28.2","preact":"11.3.0","preact-render-to-string":"6.8.4"}}

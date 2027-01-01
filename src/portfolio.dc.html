@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Portfolio Hải: phim trường bình minh</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Phudu:wght@600;700;800&display=swap">
+<style>
+body{margin:0;background:#173f50}
+a{color:inherit}a:hover{text-decoration-thickness:3px}
+@keyframes twinkle{from{opacity:1}to{opacity:.35}}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd98a;outline-offset:3px}
+.poster{transition:transform .4s cubic-bezier(.2,.8,.3,1)}.poster:hover{transform:translateY(-10px)!important}
+.link{transition:padding .35s}.link:hover{padding-left:20px!important}
+@keyframes drift{from{transform:translateX(-40px)}to{transform:translateX(60px)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-170px)}}
+@keyframes pan{from{transform:rotate(-5deg)}to{transform:rotate(4deg)}}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+@keyframes flap{from{transform:skewY(0)}to{transform:skewY(-5deg)}}
+@keyframes play{from{transform:translateX(0)}to{transform:translateX(84px)}}
+@keyframes clap{0%,86%,100%{transform:rotate(-22deg)}92%{transform:rotate(0)}}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(190px)}}
+@keyframes flood{from{clip-path:circle(0 at var(--x,50%) var(--y,420px))}to{clip-path:circle(170vmax at var(--x,50%) var(--y,420px))}}
+@keyframes up{from{transform:translateY(36px)}to{transform:none}}
+@keyframes shutT{0%,100%{transform:translateY(-105%)}42%,58%{transform:none}}
+@keyframes shutB{0%,100%{transform:translateY(105%)}42%,58%{transform:none}}
+@keyframes unroll{from{clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@keyframes growA{from{transform:scaleX(0)}to{transform:none}}
+@keyframes growB{from{transform:scaleX(0)}to{transform:none}}
+@keyframes float{from{transform:translateY(-5px)}to{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="position: relative; overflow-x: clip; background-color: {{sky.page}}; color: {{sky.ink}}; transition: background-color 1.4s, color 1.4s; font-family: 'Be Vietnam Pro', Arial, sans-serif; font-size: 17px; line-height: 1.6">
+
+<div style="display: {{homeDisplay}}">
+<div style="background-color: {{sky.band}}; transition: background-color 1.4s, color 1.4s">
+<header style="max-width: 1240px; margin: 0 auto; padding: 18px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 24px">
+<strong style="font-size: 20px">Hải</strong>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px"><a href="#du-an" style="padding: 10px 0">{{t.films}}</a><a href="#lien-he" style="padding: 10px 0">{{t.contact}}</a><button type="button" onClick="{{flipNight}}" style="display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 18px 0 12px; border: 2px solid currentColor; border-radius: 22px; background: transparent; color: inherit; font-size: 16px; font-weight: 600"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd98a"></circle><circle cx="17" cy="9" r="8" style="fill: {{sky.band}}; opacity: {{sky.bite}}; transition: opacity .6s"></circle></svg>{{t.night}}</button><button type="button" onClick="{{flipLang}}" aria-label="{{t.langAria}}" style="min-height: 44px; padding: 0 18px; border: 2px solid currentColor; border-radius: 22px; background: transparent; color: inherit; font-size: 16px; font-weight: 600">{{t.lang}}</button></div>
+</header>
+<div style="max-width: 1240px; margin: 0 auto; padding: 20px 24px 12px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 56px">
+<h1 style="flex: 2 1 520px; min-width: 0; margin: 0; font-family: Phudu, Arial, sans-serif; font-size: clamp(38px, 5.2vw, 72px); line-height: 1.05; font-weight: 700; text-wrap: balance">{{t.h1}}</h1>
+<p style="flex: 1 1 340px; min-width: 0; margin: 0 0 8px">{{t.intro}}</p>
+</div>
+</div>
+
+<div style="background-color: {{sky.band}}; transition: background-color 1.4s, color 1.4s; overflow-x: {{sceneScroll}}; overflow-y: hidden">
+<div style="position: relative; min-width: 900px; aspect-ratio: 1360 / 600; transform-origin: {{ox}} {{oy}}; transform: {{zoom}}; transition: transform .75s cubic-bezier(.6,0,.3,1)">
+<svg viewBox="0 0 1360 600" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6c9"></stop><stop offset="1" stop-color="#f8a78e"></stop></linearGradient>
+<linearGradient id="dem" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2533"></stop><stop offset=".6" stop-color="#2f3a66"></stop><stop offset="1" stop-color="#7a5680"></stop></linearGradient>
+<radialGradient id="den"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".8"></stop><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"></stop></radialGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fa9ac"></stop><stop offset="1" stop-color="#2c6d7c"></stop></linearGradient>
+<linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d3b5"></stop><stop offset="1" stop-color="#e3a98c"></stop></linearGradient>
+</defs>
+<rect width="1360" height="350" fill="url(#sky)"></rect>
+<rect width="1360" height="350" fill="url(#dem)" style="opacity: {{sky.dark}}; transition: opacity 1.6s"></rect>
+<g fill="#fff6e2" style="opacity: {{sky.dark}}; transition: opacity 1.6s"><g style="animation: twinkle 2.2s ease-in-out infinite alternate"><circle cx="10" cy="215" r="1.7"></circle><circle cx="292" cy="172" r="2.2"></circle><circle cx="451" cy="177" r="2.6"></circle><circle cx="737" cy="162" r="2.3"></circle><circle cx="1104" cy="62" r="1.9"></circle><circle cx="959" cy="165" r="1.3"></circle><circle cx="926" cy="113" r="2.9"></circle><circle cx="1092" cy="36" r="2.1"></circle><circle cx="1247" cy="163" r="2.4"></circle><circle cx="784" cy="213" r="2.8"></circle><circle cx="509" cy="83" r="2.7"></circle><circle cx="455" cy="42" r="1.7"></circle><circle cx="584" cy="74" r="2.9"></circle><circle cx="757" cy="172" r="2.8"></circle><circle cx="89" cy="70" r="2.2"></circle><circle cx="692" cy="103" r="1.5"></circle></g><g style="animation: twinkle 3.1s ease-in-out infinite alternate"><circle cx="1228" cy="20" r="1.9"></circle><circle cx="471" cy="157" r="2.9"></circle><circle cx="700" cy="45" r="1.9"></circle><circle cx="390" cy="90" r="2.0"></circle><circle cx="456" cy="128" r="2.3"></circle><circle cx="323" cy="212" r="2.0"></circle><circle cx="1166" cy="151" r="2.3"></circle><circle cx="702" cy="122" r="2.4"></circle><circle cx="1269" cy="97" r="2.5"></circle><circle cx="347" cy="140" r="1.8"></circle><circle cx="453" cy="96" r="2.6"></circle><circle cx="1186" cy="33" r="2.7"></circle><circle cx="114" cy="100" r="1.5"></circle><circle cx="114" cy="232" r="1.6"></circle><circle cx="857" cy="40" r="2.0"></circle><circle cx="805" cy="39" r="2.9"></circle></g><g style="animation: twinkle 4s ease-in-out infinite alternate"><circle cx="1195" cy="208" r="2.8"></circle><circle cx="1226" cy="179" r="1.7"></circle><circle cx="24" cy="64" r="1.3"></circle><circle cx="12" cy="147" r="1.6"></circle><circle cx="1003" cy="118" r="2.4"></circle><circle cx="329" cy="206" r="1.6"></circle><circle cx="511" cy="209" r="1.4"></circle><circle cx="666" cy="9" r="2.8"></circle><circle cx="863" cy="215" r="1.2"></circle><circle cx="1216" cy="50" r="2.9"></circle><circle cx="767" cy="161" r="1.7"></circle><circle cx="309" cy="55" r="2.2"></circle><circle cx="80" cy="181" r="2.5"></circle><circle cx="967" cy="120" r="1.3"></circle><circle cx="158" cy="215" r="1.4"></circle><circle cx="932" cy="209" r="1.3"></circle></g></g>
+<g style="transform: translateY({{sky.sun}}); transition: transform 1.5s cubic-bezier(.5,0,.5,1)"><circle cx="680" cy="216" r="150" fill="#fff0d2" opacity=".45"></circle><circle cx="680" cy="216" r="94" fill="#fff6e2"></circle></g>
+<g style="transform: translateY({{sky.moon}}); transition: transform 1.6s cubic-bezier(.3,0,.3,1)"><circle cx="680" cy="186" r="112" fill="#cfd8ef" opacity=".16"></circle><circle cx="680" cy="186" r="66" fill="#f4f1e4"></circle><g fill="#d5d3cd"><circle cx="656" cy="168" r="14"></circle><circle cx="702" cy="200" r="18"></circle><circle cx="668" cy="214" r="8"></circle><circle cx="706" cy="158" r="7"></circle></g></g>
+<g style="opacity: {{sky.cloud}}; transition: opacity 1.6s"><g style="animation: drift 26s ease-in-out infinite alternate" fill="#fff6ea"><path d="M330 92c10-34 60-38 74-10 24-10 48 6 46 28H296c0-14 16-22 34-18z"></path><path d="M930 70c12-30 54-32 68-6 26-8 46 8 44 26H900c0-12 14-22 30-20z"></path></g></g>
+<path d="M0 306C90 246 170 226 260 276 360 196 440 216 540 286 640 246 720 276 800 296 880 236 1010 226 1110 286 1200 236 1290 256 1360 286V360H0Z" fill="#e9958a"></path>
+<path d="M0 334C120 290 230 304 340 330 470 300 600 318 700 336 860 304 1100 304 1360 326V360H0Z" fill="#b9768a"></path>
+<rect y="346" width="1360" height="130" fill="url(#sea)"></rect>
+<g fill="#ffe6c9" opacity=".75"><rect x="600" y="358" width="160" height="5" rx="2"></rect><rect x="630" y="374" width="110" height="5" rx="2"></rect><rect x="590" y="392" width="90" height="5" rx="2"></rect></g>
+<g style="animation: sail 34s ease-in-out infinite alternate"><path d="M610 388H670L658 404H622Z" fill="#fff6ea"></path><path d="M640 384V336L672 382Z" fill="#e8604c"></path><path d="M635 384V346L614 382Z" fill="#ffd98a"></path></g>
+<g style="animation: wave 11s linear infinite"><path d="M0 432q42.500-16 85 0t85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0 85 0V500H0Z" fill="#fff6ea"></path></g>
+<path d="M0 452C220 432 420 456 660 446S1120 430 1360 450V600H0Z" fill="url(#sand)"></path>
+<path d="M180 588C420 574 900 602 1200 586" fill="none" stroke="#fff6ea" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 17"></path>
+<g stroke="#b9768a" stroke-width="5" fill="none"><path d="M584 556H806M584 572H806"></path><path d="M610 550V578M660 550V578M710 550V578M760 550V578" stroke-width="8"></path></g>
+<g style="opacity: {{sky.dark}}; transition: opacity 1.6s">
+<path d="M0 306C90 246 170 226 260 276 360 196 440 216 540 286 640 246 720 276 800 296 880 236 1010 226 1110 286 1200 236 1290 256 1360 286V600H0Z" fill="#10233f" opacity=".68"></path>
+<g fill="#f4f1e4" opacity=".7"><rect x="612" y="360" width="136" height="5" rx="2"></rect><rect x="636" y="376" width="96" height="5" rx="2"></rect><rect x="618" y="394" width="70" height="5" rx="2"></rect><rect x="676" y="410" width="60" height="5" rx="2"></rect></g>
+<g fill="url(#den)"><ellipse cx="190" cy="566" rx="210" ry="46"></ellipse><ellipse cx="458" cy="560" rx="170" ry="42"></ellipse><ellipse cx="790" cy="566" rx="280" ry="50"></ellipse><ellipse cx="1190" cy="564" rx="230" ry="46"></ellipse></g>
+<path d="M0 44Q330 150 660 52Q1010 150 1360 40" fill="none" stroke="#0b1c27" stroke-width="3"></path>
+<g fill="#ffd98a" opacity=".25"><circle cx="41" cy="65" r="17"></circle><circle cx="124" cy="86" r="17"></circle><circle cx="206" cy="99" r="17"></circle><circle cx="289" cy="107" r="17"></circle><circle cx="371" cy="108" r="17"></circle><circle cx="454" cy="102" r="17"></circle><circle cx="536" cy="91" r="17"></circle><circle cx="619" cy="72" r="17"></circle><circle cx="704" cy="72" r="17"></circle><circle cx="791" cy="90" r="17"></circle><circle cx="879" cy="102" r="17"></circle><circle cx="966" cy="107" r="17"></circle><circle cx="1054" cy="105" r="17"></circle><circle cx="1141" cy="97" r="17"></circle><circle cx="1229" cy="83" r="17"></circle><circle cx="1316" cy="62" r="17"></circle></g><g fill="#fff0b8"><circle cx="41" cy="65" r="6.500"></circle><circle cx="124" cy="86" r="6.500"></circle><circle cx="206" cy="99" r="6.500"></circle><circle cx="289" cy="107" r="6.500"></circle><circle cx="371" cy="108" r="6.500"></circle><circle cx="454" cy="102" r="6.500"></circle><circle cx="536" cy="91" r="6.500"></circle><circle cx="619" cy="72" r="6.500"></circle><circle cx="704" cy="72" r="6.500"></circle><circle cx="791" cy="90" r="6.500"></circle><circle cx="879" cy="102" r="6.500"></circle><circle cx="966" cy="107" r="6.500"></circle><circle cx="1054" cy="105" r="6.500"></circle><circle cx="1141" cy="97" r="6.500"></circle><circle cx="1229" cy="83" r="6.500"></circle><circle cx="1316" cy="62" r="6.500"></circle></g>
+</g>
+
+<g>
+<path d="M84 462V568M296 462V568" stroke="#7a4632" stroke-width="12" stroke-linecap="round"></path><rect x="60" y="448" width="262" height="18" rx="5" fill="#7a4632"></rect>
+<path d="M280 448V356L240 322" fill="none" stroke="#173f50" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M210 336 240 300 268 328 236 352Z" fill="#e8604c"></path><path d="M212 340 238 354 196 448H96Z" fill="#fff0b8" opacity=".45"></path><rect x="258" y="440" width="44" height="9" rx="4" fill="#173f50"></rect>
+<g style="animation: float 2.6s ease-in-out infinite alternate"><path d="M124 306H204V398H124Z" fill="#fffaf3"></path><path d="M140 324H188M134 340H194M134 354H182M134 368H194" stroke="#b9768a" stroke-width="5"></path></g>
+<path d="M106 392H222L234 448H94Z" fill="#1d5668"></path><rect x="96" y="380" width="136" height="18" rx="9" fill="#173f50"></rect><g fill="#ffd98a"><circle cx="126" cy="414" r="6"></circle><circle cx="145" cy="414" r="6"></circle><circle cx="164" cy="414" r="6"></circle><circle cx="183" cy="414" r="6"></circle><circle cx="202" cy="414" r="6"></circle><circle cx="135" cy="431" r="6"></circle><circle cx="154" cy="431" r="6"></circle><circle cx="173" cy="431" r="6"></circle><circle cx="192" cy="431" r="6"></circle></g>
+<path d="M120 552l18-12 20 8 4 18-22 10-20-8zM226 562l14-10 16 6 4 14-18 8-16-6z" fill="#fffaf3"></path>
+</g>
+
+<g transform="translate(496.300 84.900) scale(.85)">
+<path d="M220 356 150 566M220 356 296 566M220 356V560" stroke="#173f50" stroke-width="10" stroke-linecap="round"></path><circle cx="220" cy="352" r="16" fill="#173f50"></circle>
+<g style="transform-origin: 220px 344px; animation: pan 7s ease-in-out infinite alternate">
+<rect x="150" y="262" width="126" height="80" rx="10" fill="#1d5668"></rect><rect x="150" y="262" width="126" height="22" rx="10" fill="#2c7389"></rect>
+<circle cx="184" cy="236" r="32" fill="#173f50"></circle><circle cx="184" cy="236" r="12" fill="#ffd98a"></circle><circle cx="244" cy="240" r="28" fill="#173f50"></circle><circle cx="244" cy="240" r="10" fill="#ffd98a"></circle>
+<rect x="276" y="284" width="40" height="40" fill="#173f50"></rect><path d="M316 278 356 262V346L316 330Z" fill="#e8604c"></path>
+<path d="M150 292H122V318H150" fill="#173f50"></path><circle cx="256" cy="322" r="7" fill="#e8604c" style="animation: blink 1.6s linear infinite"></circle>
+</g>
+</g>
+
+<g transform="translate(-50 0)">
+<path d="M452 560 508 250 574 560M508 300V540" stroke="#7a4632" stroke-width="10" stroke-linecap="round" fill="none"></path>
+<rect x="412" y="284" width="196" height="156" rx="6" fill="#fffaf3"></rect><rect x="404" y="438" width="212" height="12" rx="4" fill="#7a4632"></rect>
+<g><rect x="426" y="298" width="50" height="56" fill="#5fa9ac"></rect><rect x="485" y="298" width="50" height="56" fill="#f8a78e"></rect><rect x="544" y="298" width="50" height="56" fill="#ffd98a"></rect><rect x="426" y="368" width="50" height="56" fill="#7c4a6c"></rect><rect x="485" y="368" width="50" height="56" fill="#28605f"></rect></g>
+<path d="M426 340 446 318 476 346V354H426ZM485 342 510 322 535 340V354H485Z" fill="#fffaf3" opacity=".65"></path><circle cx="569" cy="322" r="11" fill="#fffaf3"></circle><circle cx="451" cy="392" r="10" fill="#f7d3b5"></circle><path d="M434 424c0-26 34-26 34 0z" fill="#f7d3b5"></path><path d="M494 410 508 388 526 410Z" fill="#ffd98a"></path>
+<g style="transform-origin: 544px 368px; animation: flap 2.4s ease-in-out infinite alternate"><rect x="544" y="368" width="50" height="56" fill="#ffe6c9"></rect><path d="M552 382H586M552 394H586M552 406H574" stroke="#b9768a" stroke-width="4"></path></g>
+</g>
+
+<g transform="translate(40 0)">
+<circle cx="842" cy="292" r="31" fill="#173f50"></circle><path d="M822 316H862V340H822Z" fill="#d99474"></path><path d="M784 400C784 346 808 334 842 334S900 346 900 400Z" fill="#fff6ea"></path>
+<path d="M780 366V570M904 366V570M786 466 898 562M898 466 786 562" stroke="#7a4632" stroke-width="10" stroke-linecap="round"></path>
+<rect x="772" y="362" width="140" height="58" rx="5" fill="#b5473c"></rect><rect x="782" y="450" width="120" height="18" rx="5" fill="#b5473c"></rect><path d="M766 440H796M888 440H918" stroke="#7a4632" stroke-width="12" stroke-linecap="round"></path>
+<text x="842" y="402" text-anchor="middle" font-family="Phudu, Arial" font-size="32" font-weight="700" fill="#fff6ea">HẢI</text>
+<path d="M918 436 956 418V462L918 446Z" fill="#ffd98a"></path><path d="M956 412V468" stroke="#173f50" stroke-width="7" stroke-linecap="round"></path>
+<g transform="translate(-20 0)"><rect x="940" y="530" width="76" height="48" rx="4" fill="#173f50"></rect><path d="M950 548H1006M950 562H990" stroke="#fff6ea" stroke-width="4"></path><g style="transform-origin: 942px 528px; animation: clap 5s ease-in infinite"><rect x="940" y="514" width="76" height="14" fill="#fff6ea"></rect><path d="M948 514H962L954 528H940ZM976 514H990L982 528H968ZM1004 514H1016V520L1010 528H996Z" fill="#173f50"></path></g></g>
+</g>
+
+<g>
+<path d="M1066 300V566M1314 300V566" stroke="#7a4632" stroke-width="9"></path><path d="M1040 304 1100 244H1280L1340 304Z" fill="#7c4a6c"></path><path d="M1100 244H1145L1115 304H1040ZM1190 244H1235L1265 304H1190Z" fill="#fff0dc"></path>
+<rect x="1082" y="336" width="116" height="84" rx="6" fill="#173f50"></rect><rect x="1208" y="348" width="94" height="72" rx="6" fill="#173f50"></rect><path d="M1140 420V444M1255 420V444" stroke="#173f50" stroke-width="12"></path>
+<rect x="1091" y="345" width="98" height="38" fill="#f8a78e"></rect><circle cx="1140" cy="368" r="12" fill="#fff6e2"></circle><path d="M1091 370C1114 360 1160 378 1189 366V383H1091Z" fill="#28605f"></path>
+<g><rect x="1091" y="390" width="40" height="8" fill="#5fa9ac"></rect><rect x="1134" y="390" width="54" height="8" fill="#ffd98a"></rect><rect x="1091" y="402" width="66" height="8" fill="#e8604c"></rect></g><path d="M1096 387V414" stroke="#fff" stroke-width="3" style="animation: play 5s linear infinite"></path>
+<path d="M1218 402 1234 376 1248 394 1264 366 1290 402" stroke="#ffd98a" stroke-width="4" fill="none"></path>
+<rect x="1056" y="442" width="268" height="16" rx="4" fill="#7a4632"></rect><rect x="1118" y="432" width="60" height="10" rx="3" fill="#fff6ea"></rect>
+</g>
+</svg>
+
+<div aria-hidden="true" style="position: absolute; left: {{fr.x}}; top: {{fr.y}}; width: {{fr.w}}; height: {{fr.h}}; opacity: {{fr.o}}; pointer-events: none; transition: all .5s cubic-bezier(.3,.8,.3,1)">
+<span style="position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-left: 5px solid #fffaf3; border-top: 5px solid #fffaf3"></span><span style="position: absolute; right: 0; top: 0; width: 30px; height: 30px; border-right: 5px solid #fffaf3; border-top: 5px solid #fffaf3"></span><span style="position: absolute; left: 0; bottom: 0; width: 30px; height: 30px; border-left: 5px solid #fffaf3; border-bottom: 5px solid #fffaf3"></span><span style="position: absolute; right: 0; bottom: 0; width: 30px; height: 30px; border-right: 5px solid #fffaf3; border-bottom: 5px solid #fffaf3"></span>
+</div>
+<button type="button" onClick="{{flipNight}}" aria-label="{{t.nightAria}}" title="{{t.night}}" style="position: absolute; left: 43%; top: 19%; width: 14%; height: 24%; padding: 0; border: 0; border-radius: 50%; background: transparent"></button>
+<sc-for list="{{traits}}" as="p" hint-placeholder-count="4">
+<button type="button" onClick="{{p.open}}" onMouseEnter="{{p.aim}}" onFocus="{{p.aim}}" style="position: absolute; left: {{p.fx}}; top: {{p.fy}}; width: {{p.fw}}; height: {{p.fh}}; display: flex; align-items: flex-end; justify-content: center; padding: 0 0 12px; border: 0; background: transparent"><span style="padding: 9px 18px; border-radius: 23px; background: #fffaf3; color: #173f50; font-size: 16px; line-height: 1.4; font-weight: 600; white-space: nowrap; box-shadow: 0 3px 0 #7a4632">{{p.short}}</span></button>
+</sc-for>
+</div>
+</div>
+
+<section id="du-an" style="max-width: 1240px; margin: 0 auto; padding: 76px 24px 84px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 8px 48px; margin-bottom: 32px"><h2 style="margin: 0; font-family: Phudu, Arial, sans-serif; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 700">{{t.filmsH}}</h2><p style="margin: 0; max-width: 460px">{{t.filmsP}}</p></div>
+<div style="display: flex; flex-wrap: wrap; gap: 24px">
+<sc-for list="{{films}}" as="f" hint-placeholder-count="3">
+<button type="button" class="poster" onClick="{{f.open}}" style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background-color: {{f.bg}}; color: #fffaf3; text-align: left; font-size: 17px; line-height: 1.5">
+<span aria-hidden="true" style="display: block; position: relative; width: 100%; height: 270px; overflow: hidden; background-color: {{f.sky}}; transition: background-color 1.4s">
+<span style="position: absolute; left: 50%; top: 54px; width: 150px; height: 150px; margin-left: -75px; border-radius: 50%; background-color: {{sky.disc}}; transition: background-color 1.4s"></span>
+<sc-if value="{{f.a1}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M146 88H254A26 26 0 0 1 280 114V154A26 26 0 0 1 254 180H204L176 208V180H146A26 26 0 0 1 120 154V114A26 26 0 0 1 146 88Z" fill="#e8604c"></path><path d="M152 126V142M170 114V154M188 122V146M206 108V160M224 120V148M242 128V140" stroke="#fff6ea" stroke-width="8" stroke-linecap="round"></path><path d="M0 222q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0V270H0Z" fill="#1d5668"></path></svg></sc-if>
+<sc-if value="{{f.a2}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M70 176H330V270H70Z" fill="#fff0dc"></path><path d="M56 180 78 148H322L344 180Z" fill="#7a2c25"></path><path d="M170 78H230V270H170Z" fill="#ffe6c9"></path><path d="M158 82 200 36 242 82Z" fill="#7a2c25"></path><circle cx="200" cy="116" r="20" fill="#173f50"></circle><path d="M200 116V102M200 116H210" stroke="#fff6ea" stroke-width="4" stroke-linecap="round"></path><path d="M92 200H116V230H92ZM128 200H152V230H128ZM248 200H272V230H248ZM284 200H308V230H284Z" fill="#5fa9ac"></path><path d="M0 256H400V270H0Z" fill="#a63f35"></path></svg></sc-if>
+<sc-if value="{{f.a3}}" hint-placeholder-val="{{ false }}"><svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMax slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><path d="M0 270C90 240 130 170 200 84 270 170 320 240 400 270Z" fill="#3c7a78"></path><path d="M200 84C270 170 320 240 400 270H220C240 200 226 130 200 84Z" fill="#205251"></path><path d="M96 238 158 204 236 220 186 156 226 132 200 92M158 204 186 156M236 220 226 132" stroke="#ffd98a" stroke-width="4" fill="none"></path><g fill="#fff6ea"><circle cx="96" cy="238" r="11"></circle><circle cx="158" cy="204" r="11"></circle><circle cx="236" cy="220" r="11"></circle><circle cx="226" cy="132" r="11"></circle></g><circle cx="186" cy="156" r="14" fill="#e8604c"></circle><path d="M200 92V46L236 60 200 74" fill="#e8604c" stroke="#fff6ea" stroke-width="4"></path></svg></sc-if>
+</span>
+<span style="display: block; padding: 24px 24px 28px"><span style="display: block; font-family: Phudu, Arial, sans-serif; font-size: 32px; line-height: 1.1; font-weight: 700; margin-bottom: 10px">{{f.title}}</span><span style="display: block">{{f.line}}</span></span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<section style="background-color: {{sky.off}}; transition: background-color 1.4s, color 1.4s">
+<div style="max-width: 1240px; margin: 0 auto; padding: 68px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 36px 64px">
+<div style="flex: 1 1 380px; min-width: 0"><h2 style="margin: 0 0 14px; font-family: Phudu, Arial, sans-serif; font-size: clamp(34px, 4vw, 52px); line-height: 1.05; font-weight: 700">{{t.offH}}</h2><p style="margin: 0; max-width: 520px">{{t.offP}}</p></div>
+<svg viewBox="0 0 560 220" aria-hidden="true" style="flex: 1 1 420px; min-width: 0; height: auto">
+<g style="animation: float 2.8s ease-in-out infinite alternate"><path d="M44 126V104A46 46 0 0 1 136 104V126" fill="none" stroke="#173f50" stroke-width="12"></path><rect x="30" y="112" width="28" height="52" rx="12" fill="#e8604c"></rect><rect x="122" y="112" width="28" height="52" rx="12" fill="#e8604c"></rect></g>
+<g style="animation: float 3.4s ease-in-out infinite alternate"><path d="M196 60 236 60 226 118H206Z" fill="#fffaf3"></path><path d="M208 62 212 116M224 62 220 116M200 84H232" stroke="#b9768a" stroke-width="3"></path><path d="M202 118H230A14 14 0 0 1 202 118Z" fill="#b5473c"></path></g>
+<g style="animation: float 3s ease-in-out infinite alternate-reverse"><circle cx="322" cy="126" r="42" fill="#fffaf3"></circle><path d="M322 104 343 119 335 144H309L301 119Z" fill="#173f50"></path><path d="M322 104V85M343 119 361 112M335 144 347 160M309 144 297 160M301 119 283 112" stroke="#173f50" stroke-width="5"></path></g>
+<g style="animation: float 3.8s ease-in-out infinite alternate"><rect x="414" y="80" width="112" height="78" rx="12" fill="#1d5668"></rect><path d="M446 80 456 62H484L494 80Z" fill="#173f50"></path><circle cx="470" cy="120" r="28" fill="#fffaf3"></circle><circle cx="470" cy="120" r="17" fill="#5fa9ac"></circle><circle cx="509" cy="96" r="6" fill="#ffd98a"></circle></g>
+<path d="M20 200H540" stroke="#b5473c" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16"></path>
+</svg>
+</div>
+</section>
+
+<footer id="lien-he" style="transition: background-color 1.4s; background-color: {{sky.foot}}; color: #fffaf3">
+<div style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px">
+<h2 style="margin: 0; max-width: 640px; font-family: Phudu, Arial, sans-serif; font-size: clamp(32px, 4vw, 50px); line-height: 1.08; font-weight: 700">{{t.contactH}}</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 600"><a href="mailto:haitx2004@gmail.com" style="display: inline-block; padding: 6px 0">haitx2004@gmail.com</a><br><a href="https://github.com/haivhhe181625-web" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0">GitHub</a><br><a href="https://www.linkedin.com/in/hong-hai-vu/" target="_blank" rel="noopener" style="display: inline-block; padding: 6px 0">LinkedIn</a></p>
+</div>
+</footer>
+</div>
+
+<sc-if value="{{isOpen}}" hint-placeholder-val="{{ false }}">
+<main style="--x: {{ox}}; --y: 420px; position: {{detailPos}}; top: 0; left: 0; width: 100%; min-height: 100%; z-index: 5; background: {{cur.bg}}; color: #fffaf3; animation: {{enter}}">
+<div style="max-width: 1240px; margin: 0 auto; padding: 18px 24px 80px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px"><button type="button" onClick="{{back}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 23px; background: #fffaf3; color: #173f50; font-size: 16px; font-weight: 600">{{backLabel}}</button><button type="button" onClick="{{flipLang}}" aria-label="{{t.langAria}}" style="min-height: 46px; padding: 0 18px; border: 2px solid #fffaf3; border-radius: 23px; background: transparent; color: #fffaf3; font-size: 16px; font-weight: 600">{{t.lang}}</button></div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 56px; padding: 48px 0 36px">
+<h1 id="tieu-de" tabindex="-1" style="flex: 2 1 480px; min-width: 0; margin: 0; outline: 0; font-family: Phudu, Arial, sans-serif; font-size: clamp(36px, 5vw, 66px); line-height: 1.06; font-weight: 700; text-wrap: balance">{{cur.title}}</h1>
+<p style="flex: 1 1 340px; min-width: 0; margin: 0 0 6px">{{cur.lead}}</p>
+</div>
+
+<sc-if value="{{show.lens}}" hint-placeholder-val="{{ false }}">
+<div style="background: #fffaf3; color: #173f50; padding: clamp(28px, 5vw, 56px); margin-bottom: 28px">
+<p style="margin: 0 0 26px; font-size: 19px; font-weight: 700">{{play.head}}</p>
+<div aria-live="polite" style="max-width: 720px; margin: 0 auto; text-align: center">
+<sc-for list="{{play.lines}}" as="k" hint-placeholder-count="2"><p style="margin: 0 0 22px"><strong style="display: block; font-size: 16px">{{k.a}}</strong><span style="display: block; font-family: Phudu, Arial, sans-serif; font-size: clamp(24px, 3vw, 38px); line-height: 1.2; font-weight: 600; text-wrap: balance">{{k.b}}</span></p></sc-for>
+</div>
+<div style="text-align: center; padding-top: 8px"><button type="button" onClick="{{flipLens}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #1d5668; color: #fff; font-size: 16px; font-weight: 600">{{lensBtn}}</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{show.strip}}" hint-placeholder-val="{{ false }}">
+<div style="background-color: #14323f; padding: 30px 14px; background-image: repeating-linear-gradient(90deg, #fffaf3 0 16px, transparent 16px 34px), repeating-linear-gradient(90deg, #fffaf3 0 16px, transparent 16px 34px); background-size: 100% 10px, 100% 10px; background-position: 9px 10px, 9px calc(100% - 10px); background-repeat: no-repeat">
+<div style="display: flex; flex-wrap: wrap; gap: 14px"><sc-for list="{{cur.strip}}" as="k" hint-placeholder-count="4"><div style="flex: 1 1 230px; min-width: 0; padding: 24px 22px 28px; background: {{k.c}}; color: #173f50"><h2 style="margin: 0 0 8px; font-size: 21px; line-height: 1.3">{{k.a}}</h2><p style="margin: 0; font-size: 16px">{{k.b}}</p></div></sc-for></div>
+</div>
+</sc-if>
+
+<sc-if value="{{show.demo}}" hint-placeholder-val="{{ false }}">
+<div style="background: #fffaf3; color: #173f50; border-radius: 10px; padding: clamp(18px, 3vw, 36px)">
+<sc-if value="{{show.node}}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x: auto"><div style="position: relative; min-width: 760px; height: 400px">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke-width="5"><path d="M480 46C590 46 590 66 700 66" style="stroke: {{ed.a}}; transition: stroke .4s"></path><path d="M480 149C590 149 590 200 700 200" style="stroke: {{ed.b}}; transition: stroke .4s"></path><path d="M480 252C590 252 590 66 700 66" style="stroke: {{ed.c}}; transition: stroke .4s"></path><path d="M480 252C590 252 590 334 700 334" style="stroke: {{ed.c}}; transition: stroke .4s"></path><path d="M480 355C590 355 590 200 700 200" style="stroke: {{ed.d}}; transition: stroke .4s"></path><path d="M480 355C590 355 590 334 700 334" style="stroke: {{ed.d}}; transition: stroke .4s"></path></g></svg>
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.flip}}" style="position: absolute; left: 0; top: {{q.y}}; width: 48%; height: 84px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 18px; border: 3px solid {{q.c}}; border-radius: 14px; background: #fffaf3; color: #173f50; text-align: left; font-size: 16px; line-height: 1.35; transition: border-color .4s"><span style="font-weight: 600">{{q.text}}</span><span style="flex: none; padding: 4px 12px; border-radius: 14px; background: {{q.c}}; color: #fff; font-weight: 600">{{q.res}}</span></button></sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="3"><div style="position: absolute; right: 0; top: {{n.y}}; width: 30%; height: 104px; box-sizing: border-box; padding: 14px 18px; border-radius: 14px; background: {{n.bg}}; color: {{n.fg}}; transition: background .4s"><strong style="display: block; line-height: 1.3">{{n.name}}</strong><span style="display: block; font-size: 15px; margin: 2px 0 8px">{{n.state}}</span><span style="display: block; height: 8px; border-radius: 4px; background: #d9c8b4; overflow: hidden"><span style="display: block; height: 100%; width: {{n.w}}; background: #28605f; transition: width .5s"></span></span></div></sc-for>
+</div></div>
+<p aria-live="polite" style="margin: 20px 0 0; font-size: 19px; font-weight: 600">{{nodeNote}}</p>
+</sc-if>
+<sc-if value="{{show.voice}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 5px; height: 84px; margin-bottom: 20px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="40"><span style="flex: 1 1 0; height: {{b.h}}; border-radius: 4px; background: #e8604c; animation: talk .55s ease-in-out {{b.d}} infinite alternate"></span></sc-for></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 14px; padding: 5px 0"><span style="flex: 0 0 34%; max-width: 190px; font-size: 15px">{{l.name}}</span><span style="flex: 1; position: relative; height: 24px; background: #f3e6d6; border-radius: 12px; overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{l.x}}; width: {{l.w}}; border-radius: 12px; background: {{l.c}}; transform-origin: left; animation: {{l.a}} {{l.t}} linear {{l.d}} backwards"></span></span></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px"><button type="button" onClick="{{flipStream}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #1d5668; color: #fff; font-size: 16px; font-weight: 600">{{streamBtn}}</button><p aria-live="polite" style="flex: 1 1 280px; margin: 0">{{streamNote}}</p></div>
+</sc-if>
+<sc-if value="{{show.cal}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 14px; font-weight: 600">{{w}}</span></sc-for><sc-for list="{{days}}" as="d" hint-placeholder-count="28"><button type="button" onClick="{{d.flip}}" aria-label="{{d.aria}}" style="min-width: 0; min-height: 58px; padding: 4px 2px; border: 0; border-radius: 12px; background: {{d.bg}}; color: {{d.fg}}; font-size: 14px; font-weight: 600; line-height: 1.2; transition: background .3s">{{d.n}}<span style="display: block; font-size: 13px; min-height: 16px">{{d.s}}</span></button></sc-for></div>
+<p aria-live="polite" style="margin: 18px 0 0">{{calNote}}</p>
+</sc-if>
+<sc-if value="{{show.save}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><sc-for list="{{editors}}" as="e" hint-placeholder-count="2"><div style="flex: 1 1 300px; min-width: 0; border: 3px solid {{e.c}}; border-radius: 14px; padding: 20px"><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 600"><span>{{e.who}}</span><span>{{e.ver}}</span></div><p style="margin: 18px 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3">She <span style="background: #ffd98a; padding: 0 6px; border-radius: 6px">{{e.word}}</span> to school every day.</p><p style="margin: 0; min-height: 54px; font-weight: 600; color: {{e.c}}">{{e.msg}}</p></div></sc-for></div>
+<div style="margin-top: 18px"><button type="button" onClick="{{saveBoth}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #7c4a6c; color: #fff; font-size: 16px; font-weight: 600">{{saveBtn}}</button></div>
+</sc-if>
+</div>
+<p style="margin: 12px 0 0; font-size: 15px">{{t.sim}}</p>
+</sc-if>
+
+<sc-if value="{{show.reel}}" hint-placeholder-val="{{ false }}">
+<button type="button" id="mo-thuoc-phim" class="poster" onClick="{{openClip}}" style="display: flex; align-items: center; gap: 22px; width: 100%; margin-top: 28px; padding: 22px 26px; border: 0; border-radius: 6px; background-color: #ffd98a; color: #173f50; text-align: left; font-size: 17px; line-height: 1.45"><svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" style="flex: none"><circle cx="30" cy="30" r="30" fill="#173f50"></circle><path d="M24 18 43 30 24 42Z" fill="#ffd98a"></path></svg><span style="min-width: 0"><span style="display: block; font-family: Phudu, Arial, sans-serif; font-size: clamp(23px, 2.6vw, 34px); line-height: 1.15; font-weight: 600">{{clip.title}}</span><span style="display: block; margin-top: 4px">{{t.openClip}}</span></span></button>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 56px; padding: 44px 0 40px">
+<sc-for list="{{cur.facts}}" as="f" hint-placeholder-count="3"><div style="flex: 1 1 300px; min-width: 0"><h2 style="margin: 0 0 8px; font-size: 23px; line-height: 1.25">{{f.a}}</h2><p style="margin: 0; max-width: 640px">{{f.b}}</p></div></sc-for>
+</div>
+<sc-for list="{{cur.links}}" as="k" hint-placeholder-count="2"><button type="button" class="link" onClick="{{k.go}}" style="display: block; width: 100%; padding: 24px 0; border: 0; border-top: 2px solid #fffaf3; background-color: transparent; color: #fffaf3; text-align: left; font-size: 17px; line-height: 1.5"><span style="display: block; font-family: Phudu, Arial, sans-serif; font-size: clamp(25px, 3vw, 40px); line-height: 1.15; font-weight: 600">{{k.a}}</span><span style="display: block; margin-top: 6px">{{k.b}}</span></button></sc-for>
+</div>
+</main>
+</sc-if>
+
+<sc-if value="{{show.clip}}" hint-placeholder-val="{{ false }}">
+<div onClick="{{closeClip}}" style="position: fixed; inset: 0; z-index: 10; box-sizing: border-box; padding: clamp(10px, 4vh, 48px) clamp(8px, 2vw, 32px); overflow-y: auto; background: rgba(10, 32, 42, .82)">
+<div id="thuoc-phim" role="dialog" aria-modal="true" aria-labelledby="ten-thuoc-phim" onClick="{{keepOpen}}" style="max-width: 1080px; margin: 0 auto; box-sizing: border-box; padding: 38px clamp(10px, 2vw, 24px); color: #fffaf3; background-color: #14323f; background-image: repeating-linear-gradient(90deg, #fffaf3 0 16px, transparent 16px 34px), repeating-linear-gradient(90deg, #fffaf3 0 16px, transparent 16px 34px); background-size: 100% 12px, 100% 12px; background-position: 9px 12px, 9px calc(100% - 12px); background-repeat: no-repeat; animation: unroll .5s cubic-bezier(.3,.8,.3,1) both">
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 10px"><h2 id="ten-thuoc-phim" style="min-width: 0; margin: 0; font-family: Phudu, Arial, sans-serif; font-size: clamp(25px, 3vw, 40px); line-height: 1.12; font-weight: 700; text-wrap: balance">{{clip.title}}</h2><button type="button" id="tat-thuoc-phim" onClick="{{closeClip}}" style="flex: none; min-height: 46px; padding: 0 22px; border: 0; border-radius: 23px; background: #fffaf3; color: #173f50; font-size: 16px; font-weight: 600">{{t.closeClip}}</button></div>
+<p style="margin: 0 0 20px; max-width: 760px">{{clip.lead}}</p>
+<div style="background: #fffaf3; color: #173f50; padding: clamp(14px, 2.5vw, 30px)">
+<sc-if value="{{show.node}}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x: auto"><div style="position: relative; min-width: 760px; height: 400px">
+<svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%"><g fill="none" stroke-width="5"><path d="M480 46C590 46 590 66 700 66" style="stroke: {{ed.a}}; transition: stroke .4s"></path><path d="M480 149C590 149 590 200 700 200" style="stroke: {{ed.b}}; transition: stroke .4s"></path><path d="M480 252C590 252 590 66 700 66" style="stroke: {{ed.c}}; transition: stroke .4s"></path><path d="M480 252C590 252 590 334 700 334" style="stroke: {{ed.c}}; transition: stroke .4s"></path><path d="M480 355C590 355 590 200 700 200" style="stroke: {{ed.d}}; transition: stroke .4s"></path><path d="M480 355C590 355 590 334 700 334" style="stroke: {{ed.d}}; transition: stroke .4s"></path></g></svg>
+<sc-for list="{{qs}}" as="q" hint-placeholder-count="4"><button type="button" onClick="{{q.flip}}" style="position: absolute; left: 0; top: {{q.y}}; width: 48%; height: 84px; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 8px 18px; border: 3px solid {{q.c}}; border-radius: 14px; background: #fffaf3; color: #173f50; text-align: left; font-size: 16px; line-height: 1.35; transition: border-color .4s"><span style="font-weight: 600">{{q.text}}</span><span style="flex: none; padding: 4px 12px; border-radius: 14px; background: {{q.c}}; color: #fff; font-weight: 600">{{q.res}}</span></button></sc-for>
+<sc-for list="{{nodes}}" as="n" hint-placeholder-count="3"><div style="position: absolute; right: 0; top: {{n.y}}; width: 30%; height: 104px; box-sizing: border-box; padding: 14px 18px; border-radius: 14px; background: {{n.bg}}; color: {{n.fg}}; transition: background .4s"><strong style="display: block; line-height: 1.3">{{n.name}}</strong><span style="display: block; font-size: 15px; margin: 2px 0 8px">{{n.state}}</span><span style="display: block; height: 8px; border-radius: 4px; background: #d9c8b4; overflow: hidden"><span style="display: block; height: 100%; width: {{n.w}}; background: #28605f; transition: width .5s"></span></span></div></sc-for>
+</div></div>
+<p aria-live="polite" style="margin: 20px 0 0; font-size: 19px; font-weight: 600">{{nodeNote}}</p>
+</sc-if>
+<sc-if value="{{show.voice}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 5px; height: 84px; margin-bottom: 20px"><sc-for list="{{bars}}" as="b" hint-placeholder-count="40"><span style="flex: 1 1 0; height: {{b.h}}; border-radius: 4px; background: #e8604c; animation: talk .55s ease-in-out {{b.d}} infinite alternate"></span></sc-for></div>
+<sc-for list="{{lanes}}" as="l" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 14px; padding: 5px 0"><span style="flex: 0 0 34%; max-width: 190px; font-size: 15px">{{l.name}}</span><span style="flex: 1; position: relative; height: 24px; background: #f3e6d6; border-radius: 12px; overflow: hidden"><span style="position: absolute; top: 0; bottom: 0; left: {{l.x}}; width: {{l.w}}; border-radius: 12px; background: {{l.c}}; transform-origin: left; animation: {{l.a}} {{l.t}} linear {{l.d}} backwards"></span></span></div></sc-for>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 18px"><button type="button" onClick="{{flipStream}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #1d5668; color: #fff; font-size: 16px; font-weight: 600">{{streamBtn}}</button><p aria-live="polite" style="flex: 1 1 280px; margin: 0">{{streamNote}}</p></div>
+</sc-if>
+<sc-if value="{{show.cal}}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dows}}" as="w" hint-placeholder-count="7"><span style="text-align: center; font-size: 14px; font-weight: 600">{{w}}</span></sc-for><sc-for list="{{days}}" as="d" hint-placeholder-count="28"><button type="button" onClick="{{d.flip}}" aria-label="{{d.aria}}" style="min-width: 0; min-height: 58px; padding: 4px 2px; border: 0; border-radius: 12px; background: {{d.bg}}; color: {{d.fg}}; font-size: 14px; font-weight: 600; line-height: 1.2; transition: background .3s">{{d.n}}<span style="display: block; font-size: 13px; min-height: 16px">{{d.s}}</span></button></sc-for></div>
+<p aria-live="polite" style="margin: 18px 0 0">{{calNote}}</p>
+</sc-if>
+<sc-if value="{{show.save}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; gap: 20px"><sc-for list="{{editors}}" as="e" hint-placeholder-count="2"><div style="flex: 1 1 300px; min-width: 0; border: 3px solid {{e.c}}; border-radius: 14px; padding: 20px"><div style="display: flex; justify-content: space-between; gap: 12px; font-weight: 600"><span>{{e.who}}</span><span>{{e.ver}}</span></div><p style="margin: 18px 0; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.3">She <span style="background: #ffd98a; padding: 0 6px; border-radius: 6px">{{e.word}}</span> to school every day.</p><p style="margin: 0; min-height: 54px; font-weight: 600; color: {{e.c}}">{{e.msg}}</p></div></sc-for></div>
+<div style="margin-top: 18px"><button type="button" onClick="{{saveBoth}}" style="min-height: 48px; padding: 0 24px; border: 0; border-radius: 24px; background: #7c4a6c; color: #fff; font-size: 16px; font-weight: 600">{{saveBtn}}</button></div>
+</sc-if>
+</div>
+<p style="margin: 12px 0 0; font-size: 15px">{{t.simClip}}</p>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{cutting}}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" style="position: fixed; inset: 0; z-index: 20; overflow: hidden; pointer-events: none">
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 51%; background: #173f50; animation: shutT .95s cubic-bezier(.6,0,.4,1) both"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 54px; background: repeating-linear-gradient(115deg, #fffaf3 0 60px, #173f50 60px 120px)"></div></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 50%; background: #173f50; animation: shutB .95s cubic-bezier(.6,0,.4,1) both"></div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1360,"height":2360}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { en: false, view: 'home', i: 0, clip: -1, night: false, phase: 'home', cut: false, aim: 0, lens: 0, ans: [false, true, false, true], stream: true, run: 0, saved: false, off: { 9: true } };
+    this.timers = [];
+  }
+  componentWillUnmount() { this.timers.forEach(clearTimeout); if (this.onKey) this.release(); }
+  release() { document.removeEventListener('keydown', this.onKey); this.onKey = null; document.body.style.overflow = ''; }
+  openClip(j) {
+    if (this.busy() || this.onKey) return;
+    this.setState({ clip: j });
+    document.body.style.overflow = 'hidden';
+    this.onKey = (e) => {
+      if (e.key === 'Escape') { this.closeClip(); return; }
+      const box = document.getElementById('thuoc-phim'); if (e.key !== 'Tab' || !box) return;
+      const b = box.querySelectorAll('button'), first = b[0], last = b[b.length - 1], at = document.activeElement;
+      if (e.shiftKey ? at === first || !box.contains(at) : at === last || !box.contains(at)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    };
+    document.addEventListener('keydown', this.onKey);
+    this.later(() => { const x = document.getElementById('tat-thuoc-phim'); if (x) x.focus({ preventScroll: true }); }, 40);
+  }
+  closeClip() {
+    if (!this.onKey) return;
+    this.release(); this.setState({ clip: -1 });
+    this.later(() => { const x = document.getElementById('mo-thuoc-phim'); if (x) x.focus({ preventScroll: true }); }, 40);
+  }
+  later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
+  still() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  focusTitle() { this.later(() => { const h = document.getElementById('tieu-de'); if (h) h.focus({ preventScroll: true }); }, 40); }
+  busy() { return this.state.cut || this.state.phase === 'zoom' || this.state.phase === 'reveal'; }
+  zoomTo(i) {
+    if (this.busy()) return;
+    if (this.still()) { this.cutTo('trait', i); return; }
+    window.scrollTo(0, 0);
+    this.setState({ view: 'trait', i, phase: 'zoom', lens: 0 });
+    this.later(() => { this.setState({ phase: 'reveal' }); this.focusTitle(); }, 560);
+    this.later(() => this.setState({ phase: 'open' }), 1450);
+  }
+  cutTo(view, i) {
+    if (this.busy()) return;
+    const apply = () => {
+      this.setState({ view, i, phase: view === 'home' ? 'home' : 'open' });
+      window.scrollTo(0, 0);
+      if (view !== 'home') this.focusTitle();
+    };
+    if (this.still()) { apply(); return; }
+    this.setState({ cut: true });
+    this.later(apply, 470);
+    this.later(() => this.setState({ cut: false }), 960);
+  }
+  renderVals() {
+    const s = this.state, L = (v, e) => (s.en ? e : v), F = (a) => a.map((x) => ({ a: x[0], b: x[1], c: x[2] }));
+    const traits = [
+      { bg: '#1d5668', x: 13.5, y: 62, f: [3.5, 41, 21, 56], short: L('1. Viết kịch bản', '1. Write the script'), title: L('Mọi bộ phim bắt đầu từ một ý tưởng', 'Every film starts with an idea'), kind: 'script', scene: 0,
+        lead: L('Trước khi viết dòng code nào, tôi viết kịch bản: người dùng là ai, họ vướng ở đâu, và câu chuyện nên kết thúc thế nào. Đây là một ý tưởng của tôi.', 'Before any code, I write the script: who the user is, where they get stuck, and how the story should end. Here is one idea of mine.'),
+        strip: [[L('Điều tôi thấy', 'What I saw'), L('Người học làm bài xong chỉ nhận một con số. Con số đó không cho biết họ hổng chỗ nào.', 'After a test, learners get one number. It does not tell them where the gap is.'), '#f3b0a2'], [L('Ý tưởng', 'The idea'), L('Liệt kê những đơn vị kiến thức mà học liệu muốn dạy, rồi gắn chúng vào từng bài học, câu hỏi và câu trả lời.', 'List the knowledge units the content teaches, then tie them to every lesson, question and answer.'), '#ffd98a'], [L('Thành yêu cầu', 'As requirements'), L('Từ kết quả làm bài, hệ thống phải nhận ra phần mạnh, phần yếu và gợi ý cách học tiếp.', 'From the answers, the system must find strengths and gaps, then suggest what to study next.'), '#a9d0cc']],
+        facts: [[L('Vì sao tôi bắt đầu ở đây', 'Why I start here'), L('Code tốt không cứu được một kịch bản sai. Tôi muốn hiểu đúng nhu cầu trước, rồi mới chọn cách làm.', 'Good code cannot save the wrong script. I want to get the need right before choosing how to build.')]] },
+      { bg: '#28605f', x: 34, y: 60, f: [25.5, 39, 16.5, 58], short: L('2. Phân cảnh', '2. Storyboard'), title: L('Vẽ cả hệ thống trước khi quay', 'Draw the whole system before shooting'), kind: 'strip', scene: 3,
+        lead: L('Có kịch bản rồi, tôi chia nó thành từng cảnh: màn hình nào, dữ liệu đi đâu, chỗ nào dễ hỏng. Đây là cách tôi thiết kế phần soát bài chung.', 'With a script in hand, I break it into scenes: which screens, where data goes, what could break. This is how I designed shared review.'),
+        strip: [[L('Kịch bản yêu cầu', 'What the script asks'), L('Hai người soát cùng một bài mà không mất công của nhau.', 'Two people review one lesson without losing each other\'s work.'), '#ffd98a'], [L('Dữ liệu đi thế nào', 'How data moves'), L('Mỗi bài mang một số phiên bản. Trạng thái đang sửa được gửi trực tiếp tới người khác.', 'Each lesson carries a version. Who is editing is sent live to everyone else.'), '#f8c3a5'], [L('Chỗ nào sẽ hỏng', 'Where it breaks'), L('Mất kết nối giữa chừng, hoặc hai người bấm lưu cùng lúc.', 'A dropped connection, or two people saving at once.'), '#f3b0a2'], [L('Kiểm chứng', 'How I prove it'), L('Viết kiểm thử cho đúng những tình huống hỏng đó.', 'Write tests for exactly those failures.'), '#a9d0cc']],
+        facts: [[L('Vẽ kỹ để làm nhanh', 'Plan well, build fast'), L('Khi bản vẽ đã rõ, cả đồng đội lẫn AI đều biết mình phải làm gì và làm đến đâu là xong.', 'When the plan is clear, both teammates and AI know what to do and when it is done.')]] },
+      { bg: '#a63f35', x: 60, y: 65, f: [43, 40, 32.5, 57], short: L('3. Quay', '3. Shoot'), title: L('Vào cảnh cùng cả đội và AI', 'On set with the team and AI'), kind: 'strip', scene: 1,
+        lead: L('Lúc quay, tôi vừa cầm máy vừa ngồi ghế đạo diễn: tự viết cả giao diện lẫn máy chủ, và trong khoảng ba tháng dẫn bốn người với trách nhiệm chính về sản phẩm.', 'On set I hold the camera and sit in the director\'s chair: I write both front end and back end, and for about three months I led four people with main responsibility for the product.'),
+        strip: [['BA', L('Làm rõ yêu cầu trước khi đội bắt tay vào làm.', 'Clears up requirements before the team starts.'), '#ffd98a'], [L('Lập trình giao diện', 'Front end'), L('Xây phần web người dùng nhìn thấy.', 'Builds the web side users see.'), '#f8c3a5'], [L('Lập trình di động', 'Mobile'), L('Đưa sản phẩm lên điện thoại.', 'Brings the product to phones.'), '#a9d0cc'], [L('Người lead trước', 'The previous lead'), L('Làm từ xa, cùng tôi chia việc trong các buổi họp trực tuyến.', 'Works remotely and splits the work with me in online meetings.'), '#f3b0a2']],
+        facts: [[L('Tôi giữ đầu ra', 'I own the output'), L('Tôi theo sát và bảo đảm kết quả của cả đội, kể cả phần việc của người lead trước.', 'I follow through on the whole team\'s results, including the previous lead\'s work.')], [L('Với AI cũng vậy', 'The same goes for AI'), L('Tôi chia việc rõ, cho nhiều AI chạy song song, rồi kiểm tra từng phần trước khi nhận.', 'I split the work clearly, run several AI agents in parallel, and check each part before accepting it.')], [L('Cách tôi quyết định', 'How I decide'), L('Tôi nghe ý kiến khách quan trước, sau đó chốt và chịu trách nhiệm.', 'I listen to outside views first, then decide and answer for it.')]] },
+      { bg: '#7c4a6c', x: 87.5, y: 60, f: [76.7, 40, 22.300, 57], short: L('4. Dựng', '4. Edit'), title: L('Tua lại đến đúng chỗ bắt đầu hỏng', 'Rewind to where it first went wrong'), kind: 'strip', scene: 2,
+        lead: L('Dựng là lúc rà lại, sửa và hoàn thiện trước khi phim đến tay khán giả. Lúc mới vào đội, tôi từng phải làm việc đó chỉ trong hai ngày.', 'Editing is where you review, fix and finish before the audience sees the film. Soon after joining the team, I had two days to do it.'),
+        strip: [[L('Còn 2 ngày', '2 days left'), L('Sản phẩm trễ hạn trong khi lead bận, không trực tiếp điều phối được.', 'The product was late and the lead was away on other work.'), '#f3b0a2'], [L('Tối hôm đó', 'That evening'), L('Tôi lần lại và thấy việc dồn quá nhiều vào một người, nên chia lại cho cả nhóm năm người.', 'I traced it back to too much work on one person, and spread it across the team of five.'), '#f8c3a5'], [L('Hôm sau', 'The next day'), L('Cả nhóm viết code, sửa lỗi và kiểm thử tại văn phòng. Tôi đứng ra dẫn trực tiếp.', 'We coded, fixed and tested at the office, with me leading in person.'), '#ffd98a'], [L('Trước giờ đi', 'Before the pitch'), L('Họp duyệt từng tính năng với chủ tịch, rồi sản phẩm được mang đi chào hàng.', 'We reviewed each feature with the chairman, who took the product to the client.'), '#a9d0cc']],
+        facts: [[L('Điều giữ tôi lại', 'What kept me going'), L('Tôi thấy mình có trách nhiệm với sản phẩm, và muốn khách hàng nhận được bản tốt nhất có thể.', 'I felt responsible for the product and wanted the client to get the best version we could make.')], [L('Điều tôi nhận được', 'What I gained'), L('Lần đầu thử sức ở vị trí dẫn dắt, và biết mình muốn đi tiếp hướng này.', 'A first try at leading, and the wish to keep going.')]] }
+    ];
+    const films = [
+      { bg: '#1d5668', sky: '#f8a78e', title: 'Studee', url: 'https://studee.edu.vn', line: L('Ứng dụng luyện nói tiếng Anh cùng AI.', 'An app for practising spoken English with AI.'), scenes: [1],
+        lead: L('Nhiều người học tiếng Anh thiếu người để nói cùng. Studee cho họ một người bạn AI luôn sẵn sàng nghe.', 'Many English learners have nobody to talk to. Studee gives them an AI partner who is always ready to listen.'),
+        facts: [[L('Phần của tôi', 'My part'), L('Full-stack: màn hình luyện tập, âm thanh trên trình duyệt và API phía sau.', 'Full stack: the practice screens, audio in the browser and the APIs behind them.')], [L('Công nghệ', 'Built with'), 'Next.js, TypeScript, Node.js, MongoDB, Redis']] },
+      { bg: '#a63f35', sky: '#ffd98a', title: 'Studee LMS', line: L('Phần mềm vận hành trung tâm ngoại ngữ.', 'Software that runs a language school.'), scenes: [2],
+        lead: L('Trung tâm phải lo lịch lớp, chấm công, học phí và điểm số cùng lúc. LMS gom những việc đó về một nơi.', 'Schools juggle timetables, attendance, fees and grades. The LMS brings them into one place.'),
+        facts: [[L('Phần của tôi', 'My part'), L('Full-stack: lịch lớp, chấm công và lương, vai trò theo từng trung tâm, bài tập và sổ điểm.', 'Full stack: timetables, attendance and payroll, roles per school, assignments and gradebooks.')], [L('Công nghệ', 'Built with'), 'Next.js, TypeScript, Node.js, MongoDB, Playwright']] },
+      { bg: '#28605f', sky: '#f8c3a5', title: L('Lộ trình cá nhân hóa', 'Personal learning paths'), line: L('Đồ án: khoá học hiểu từng người học.', 'Thesis: a course that understands each learner.'), scenes: [0, 3],
+        lead: L('Khoá học cố định dạy ai cũng như ai. Đồ án này tìm ra chỗ mạnh, chỗ yếu của từng người để gợi ý cách học tiếp.', 'A fixed course treats everyone the same. This thesis finds each learner\'s strengths and gaps, then suggests what to study next.'),
+        facts: [[L('Phần của tôi', 'My part'), L('Đề xuất cách gắn học liệu với đơn vị kiến thức, làm API và dữ liệu, cùng công cụ để chuyên gia soát bài.', 'Proposed tying content to knowledge units, then built APIs, data and the review tools for experts.')], [L('Kết quả', 'Outcome'), L('Đồ án đã bảo vệ xong.', 'The thesis has been defended.')], [L('Công nghệ', 'Built with'), 'Next.js, Node.js, MongoDB, Redis']] }
+    ];
+    const scenes = [
+      { film: 2, demo: 'node', bg: '#28605f', title: L('Mỗi câu trả lời kể một điều về người học', 'Every answer says something about the learner'), line: L('Gắn học liệu với đơn vị kiến thức để biết ai yếu chỗ nào.', 'Content tied to knowledge units, to see who struggles where.'),
+        lead: L('Điểm 5/10 không nói được bạn yếu chỗ nào. Bấm vào từng câu để đổi đúng hoặc sai, rồi xem hệ thống hiểu ra điều gì.', 'A score of 5 out of 10 does not say where you struggle. Flip each answer and see what the system learns.'),
+        facts: [[L('Ý tưởng', 'The idea'), L('Liệt kê các đơn vị kiến thức mà học liệu muốn dạy, rồi gắn chúng vào từng bài học, câu hỏi và câu trả lời.', 'List the knowledge units the content teaches, then attach them to each lesson, question and answer.')], [L('Phần khó', 'The hard part'), L('Có những câu không khớp đơn vị nào. Riêng trình độ A2, tôi phải lập thêm 6 đơn vị cho 19 câu còn treo.', 'Some questions fit no unit. At level A2 alone, I had to add 6 units for 19 leftover questions.')], [L('Đánh đổi', 'The trade-off'), L('Phải gắn cho từng câu, tốn công hơn hẳn chấm điểm tổng. Đổi lại, gợi ý học chỉ đúng chỗ cần ôn.', 'Tagging every question costs far more than a total score. In return, suggestions point at the right gap.')]] },
+      { film: 0, demo: 'voice', bg: '#1d5668', title: L('Nói chuyện rảnh tay với AI', 'Hands-free talk with AI'), line: L('Cứ nói, AI tự biết khi nào đến lượt mình.', 'Just speak. The AI knows when it is its turn.'),
+        lead: L('Trước đây phải giữ nút để nói, rồi đợi AI soạn xong cả câu trả lời. Hội thoại vì thế rời rạc.', 'Learners used to hold a button, then wait for the whole reply. The conversation fell apart.'),
+        facts: [[L('Tôi đã làm', 'What I built'), L('Nhận biết lúc người học ngừng nói, nhận câu trả lời theo luồng và phát từng câu theo hàng đợi.', 'Speech-end detection, a streamed reply, and a queue that plays it sentence by sentence.')], [L('Phần khó', 'The hard part'), L('Micro nghe lại chính giọng AI. Tôi khoá thu khi AI nói, thêm khoảng nghỉ ngắn và bật khử tiếng vọng.', 'The microphone heard the AI itself. I pause capture while it speaks, add a short cooldown and cancel echo.')], [L('Đánh đổi', 'The trade-off'), L('Hai bên không nói chen nhau được. Đổi lại, hội thoại ổn định trên loa ngoài.', 'Neither side can interrupt. In return, it holds up on loudspeakers.')]] },
+      { film: 1, demo: 'cal', bg: '#a63f35', title: L('Lịch học tự né ngày nghỉ', 'Timetables that skip holidays'), line: L('Chỉ hỏi người dùng khi thật sự trùng lịch.', 'Only asks when there is a real clash.'),
+        lead: L('Trước đây chỉ một ngày nghỉ cũng làm hỏng cả lần tạo lịch cho khoá học.', 'One holiday used to break the schedule of a whole course.'),
+        facts: [[L('Tôi đã làm', 'What I built'), L('Khi tạo lịch cả khoá, ngày nghỉ được bỏ qua và các buổi sau tự dời.', 'When a full course is scheduled, holidays are skipped and later lessons move along.')], [L('Phần khó', 'The hard part'), L('Phân biệt ngày nên bỏ qua với ngày phải hỏi. Chỉ ngày trùng lịch mới cần người dùng xác nhận.', 'Telling days to skip from days to ask about. Only clashes need confirmation.')]] },
+      { film: 2, demo: 'save', bg: '#7c4a6c', title: L('Hai người soát, không ai mất chữ', 'Two reviewers, no lost words'), line: L('Thấy ai đang sửa, và không ai ghi đè lên ai.', 'See who is editing, and nobody overwrites anybody.'),
+        lead: L('Nhiều chuyên gia sửa chung một bài học. Người lưu sau có thể xoá mất công của người lưu trước.', 'Several experts edit one lesson. Whoever saves last could wipe out earlier work.'),
+        facts: [[L('Tôi đã làm', 'What I built'), L('Tín hiệu trực tiếp cho biết ai đang mở bài, và kiểm tra phiên bản ở mỗi lần ghi.', 'A live signal of who has the lesson open, and a version check on every write.')], [L('Phần khó', 'The hard part'), L('Kết nối có thể rớt đúng lúc đang mở. Mọi đường thoát đều phải dọn sạch để máy chủ không giữ kết nối treo.', 'Connections can drop while opening. Every exit has to clean up so none is left hanging.')], [L('Đánh đổi', 'The trade-off'), L('Người lưu sau phải xem lại bản mới. Chậm hơn một chút nhưng không mất gì.', 'The later save must review the newer version. Slightly slower, nothing lost.')]] }
+    ];
+    const toScene = (j) => ({ a: scenes[j].title, b: scenes[j].line, go: () => this.cutTo('scene', j) });
+    let raw, links = [], back = () => this.cutTo('home', 0), backLabel = L('Về phim trường', 'Back to the set');
+    if (s.view === 'film') { raw = films[s.i]; links = raw.scenes.map(toScene); if (raw.url) links.push({ a: 'studee.edu.vn', b: L('Mở sản phẩm đang chạy', 'Open the live product'), go: () => window.open(raw.url, '_blank', 'noopener') }); }
+    else if (s.view === 'scene') {
+      raw = scenes[s.i]; const n = (s.i + 1) % scenes.length;
+      links = [{ a: scenes[n].title, b: L('Cảnh tiếp theo, trong ', 'Next scene, from ') + films[scenes[n].film].title, go: () => this.cutTo('scene', n) }];
+      back = () => this.cutTo('film', raw.film); backLabel = L('Về ', 'Back to ') + films[raw.film].title;
+    } else { raw = traits[s.view === 'trait' ? s.i : 0]; const n = traits.indexOf(raw) + 1;
+      links = [n < 4 ? { a: traits[n].short, b: traits[n].title, go: () => this.cutTo('trait', n) } : { a: L('Về phim trường', 'Back to the set'), b: L('Bạn đã xem đủ bốn bước.', 'You have seen all four steps.'), go: () => this.cutTo('home', 0) }]; }
+    const reel = scenes[s.view === 'trait' ? raw.scene : 0], demo = s.clip >= 0 ? scenes[s.clip].demo : s.view === 'scene' ? raw.demo : '', moving = s.phase === 'zoom' || s.phase === 'reveal', tr = traits[s.view === 'trait' ? s.i : 0], ok = '#28605f', bad = '#b5473c';
+    const Q = [['She ___ to school every day.', [0]], ['Look! He ___ in the park now.', [1]], ['My brother usually ___ at six.', [0, 2]], ['What are you doing this morning?', [1, 2]]];
+    const N = [L('Thì hiện tại đơn', 'Present simple'), L('Thì hiện tại tiếp diễn', 'Present continuous'), L('Từ vựng sinh hoạt', 'Daily routine words')];
+    const score = N.map((_, k) => { const m = Q.map((q, j) => (q[1].includes(k) ? j : -1)).filter((j) => j >= 0); return m.filter((j) => s.ans[j]).length / m.length; });
+    const low = Math.min(...score), weak = N.filter((_, k) => score[k] === low);
+    let left = 8; const days = [], lesson = {};
+    for (let i = 0; i < 28; i++) if ([0, 2, 4].includes(i % 7) && !s.off[i] && left > 0) { left--; lesson[i] = 8 - left; }
+    for (let i = 0; i < 28; i++) { const o = !!s.off[i], b = lesson[i];
+      days.push({ n: i + 1, s: o ? L('Nghỉ', 'Off') : b ? L('Buổi ', 'No. ') + b : '', bg: o ? '#ffd98a' : b ? '#a63f35' : '#f3e6d6', fg: b && !o ? '#fff' : '#173f50', aria: L('Ngày ', 'Day ') + (i + 1) + (o ? L(', nghỉ', ', off') : b ? L(', buổi ', ', lesson ') + b : ''), flip: () => this.setState((q) => ({ off: { ...q.off, [i]: !q.off[i] } })) }); }
+    const seq = s.stream ? [[0, 14], [14, 14], [28, 14], [17, 22], [40, 22], [63, 22]] : [[0, 14], [14, 14], [28, 14], [46, 17], [64, 17], [82, 17]];
+    const a = traits[s.aim].f;
+    return {
+      t: { night: s.night ? L('Quay ngày', 'Day shoot') : L('Quay đêm', 'Night shoot'), nightAria: s.night ? L('Chuyển sang ban ngày', 'Switch to day') : L('Chuyển sang ban đêm', 'Switch to night'), openClip: L('Mở thước phim và bấm thử', 'Open the reel and try it'), closeClip: L('Tắt phim', 'Close'), simClip: L('Mô phỏng rút gọn, dữ liệu chỉ là ví dụ.', 'A simplified simulation with example data.'), lang: s.en ? 'Tiếng Việt' : 'English', langAria: L('Switch to English', 'Chuyển sang tiếng Việt'), contact: L('Liên hệ', 'Contact'), films: L('Dự án', 'Projects'),
+        h1: L('Tôi đi cùng ý tưởng đến khi nó chạy được', 'I stay with an idea until it runs'),
+        intro: L('Tôi là Hải, full-stack developer. Tôi làm phần mềm như làm một bộ phim: viết kịch bản, phân cảnh, quay, rồi dựng. Bấm vào từng bước để xem tôi làm việc thế nào.', 'I am Hải, a full-stack developer. I make software the way you make a film: write the script, storyboard, shoot, then edit. Step into each stage to see how I work.'),
+        filmsH: L('Những bộ phim đã quay', 'Films made here'), filmsP: L('Mỗi dự án là một bộ phim làm cùng đồng đội. Bấm vào để xem phần của tôi và những cảnh đáng xem nhất.', 'Each project is a film made with a team. Open one for my part and its best scenes.'),
+        offH: L('Khi máy quay tắt', 'When the camera is off'), offP: L('Tôi thích quay chụp và làm video. Dạo này bận nên tôi thử sức với video AI. Tôi cũng nghe nhạc, chơi cầu lông, đá bóng, và đi đâu đó khi có dịp.', 'I love filming, photography and making videos. Lately that means trying out AI video. I also listen to music, play badminton and football, and travel when I can.'),
+        contactH: L('Bạn có một ý tưởng cần dựng thành sản phẩm?', 'Have an idea that needs to become a product?'),
+        sim: L('Mô phỏng rút gọn để minh hoạ. Sản phẩm do cả nhóm làm, trang này kể phần của tôi.', 'A simplified simulation. The product is a team effort, and this page covers my part.') },
+      sky: s.night
+        ? { page: '#122c3a', ink: '#fff3e0', band: '#0f2533', off: '#854e6f', foot: '#0b1c27', dark: 1, sun: '360px', moon: '0px', cloud: 0.16, bite: 0, disc: '#e6e9f2' }
+        : { page: '#fffaf3', ink: '#173f50', band: '#ffe6c9', off: '#f8a78e', foot: '#173f50', dark: 0, sun: '0px', moon: '360px', cloud: 1, bite: 1, disc: '#fff6e2' },
+      flipNight: () => this.setState((q) => ({ night: !q.night })),
+      flipLang: () => this.setState((q) => ({ en: !q.en })),
+      traits: traits.map((p, i) => ({ short: p.short, fx: p.f[0] + '%', fy: p.f[1] + '%', fw: p.f[2] + '%', fh: p.f[3] + '%', open: () => this.zoomTo(i), aim: () => { if (this.state.aim !== i) this.setState({ aim: i }); } })),
+      fr: { x: a[0] + '%', y: a[1] + '%', w: a[2] + '%', h: a[3] + '%', o: moving ? 0 : 1 },
+      films: films.map((f, i) => ({ bg: f.bg, sky: s.night ? ['#33406b', '#5a4a78', '#3d5a78'][i] : f.sky, title: f.title, line: f.line, a1: i === 0, a2: i === 1, a3: i === 2, open: () => this.cutTo('film', i) })),
+      ox: tr.x + '%', oy: tr.y + '%', sceneScroll: moving ? 'hidden' : 'auto', zoom: moving ? 'scale(2.8)' : 'none', homeDisplay: s.phase === 'open' ? 'none' : 'block',
+      isOpen: s.phase === 'reveal' || s.phase === 'open', detailPos: s.phase === 'open' ? 'relative' : 'absolute', enter: s.phase === 'reveal' ? 'flood .85s ease-in both' : 'none', cutting: s.cut,
+      cur: { bg: raw.bg, title: raw.title, lead: raw.lead, facts: F(raw.facts), strip: F(raw.strip || []), links }, back, backLabel,
+      show: { lens: raw.kind === 'script', strip: !!raw.strip, demo: s.view === 'scene', reel: s.view === 'trait', clip: s.clip >= 0, node: demo === 'node', voice: demo === 'voice', cal: demo === 'cal', save: demo === 'save' },
+      clip: { title: reel.title, lead: reel.lead }, openClip: () => this.openClip(raw.scene), closeClip: () => this.closeClip(), keepOpen: (e) => e.stopPropagation(),
+      play: { head: L('CẢNH 1. NGƯỜI HỌC VỪA LÀM XONG BÀI', 'SCENE 1. A LEARNER FINISHES A TEST'), lines: F(s.lens ? [[L('HỆ THỐNG', 'SYSTEM'), L('Bạn đang vướng thì hiện tại đơn. Ôn phần này trước nhé.', 'You are stuck on the present simple. Review that first.')], [L('NGƯỜI HỌC', 'LEARNER'), L('Rõ rồi, mình biết phải học gì tiếp.', 'Got it. Now I know what to study next.')]] : [[L('HỆ THỐNG', 'SYSTEM'), L('Bạn được 5 trên 10 điểm.', 'You scored 5 out of 10.')], [L('NGƯỜI HỌC', 'LEARNER'), L('Vậy mình yếu chỗ nào?', 'So where am I weak?')]]) },
+      lensBtn: s.lens ? L('Xem bản cũ', 'See the old draft') : L('Viết lại cảnh này', 'Rewrite this scene'), flipLens: () => this.setState((q) => ({ lens: q.lens ? 0 : 1 })),
+      qs: Q.map((q, j) => ({ text: q[0], y: 4 + j * 103 + 'px', c: s.ans[j] ? ok : bad, res: s.ans[j] ? L('Đúng', 'Right') : L('Sai', 'Wrong'), flip: () => this.setState((z) => ({ ans: z.ans.map((v, k) => (k === j ? !v : v)) })) })),
+      ed: { a: s.ans[0] ? ok : bad, b: s.ans[1] ? ok : bad, c: s.ans[2] ? ok : bad, d: s.ans[3] ? ok : bad },
+      nodes: N.map((name, k) => ({ name, y: 14 + k * 134 + 'px', w: Math.max(4, score[k] * 100) + '%', state: score[k] === 1 ? L('Đang vững', 'Strong') : score[k] ? L('Chưa chắc', 'Shaky') : L('Còn yếu', 'Weak'), bg: score[k] === 1 ? '#cfe5df' : score[k] ? '#ffe3a8' : '#f6c1b4', fg: '#173f50' })),
+      nodeNote: low === 1 ? L('Đã vững cả ba phần. Có thể học bài mới.', 'All three are strong. Time for a new lesson.') : L('Gợi ý: ôn ', 'Suggestion: review ') + weak.map((w) => w.toLowerCase()).join(L(' và ', ' and ')) + L(' trước.', ' first.'),
+      bars: Array.from({ length: 40 }, (_, i) => ({ h: Math.round(25 + 70 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.23))) + '%', d: '-' + (i * 0.13 % 1.1).toFixed(2) + 's' })),
+      lanes: seq.map((q, i) => ({ name: (i < 3 ? L('AI viết câu ', 'AI writes ') : L('Loa phát câu ', 'Speaker plays ')) + (i % 3 + 1), x: q[0] + '%', w: q[1] + '%', c: i < 3 ? '#5fa9ac' : '#e8604c', a: s.run % 2 ? 'growB' : 'growA', t: (q[1] * 0.05).toFixed(2) + 's', d: (0.5 + q[0] * 0.05).toFixed(2) + 's' })),
+      flipStream: () => this.setState((q) => ({ stream: !q.stream, run: q.run + 1 })), streamBtn: s.stream ? L('Thử cách cũ', 'Try the old way') : L('Phát từng câu', 'Play by sentence'),
+      streamNote: s.stream ? L('Câu đầu được phát ngay khi viết xong, các câu sau nối vào hàng đợi.', 'The first sentence plays as soon as it is written. The rest join the queue.') : L('Cách cũ phải đợi viết xong cả ba câu mới có tiếng.', 'The old way stays silent until all three are written.'),
+      editors: [{ who: 'Lan', word: 'goes', ver: s.saved ? L('Bản 5', 'Version 5') : L('Bản 4', 'Version 4'), c: s.saved ? ok : '#7c4a6c', msg: s.saved ? L('Đã lưu.', 'Saved.') : L('Đang sửa', 'Editing') }, { who: 'Minh', word: 'walks', ver: L('Bản 4', 'Version 4'), c: s.saved ? '#a63f35' : '#7c4a6c', msg: s.saved ? L('Chưa lưu. Lan vừa lưu bản 5, hãy xem trước khi ghi tiếp.', 'Not saved. Lan just saved version 5. Review it first.') : L('Đang sửa', 'Editing') }],
+      saveBoth: () => this.setState((q) => ({ saved: !q.saved })), saveBtn: s.saved ? L('Làm lại', 'Reset') : L('Cả hai cùng bấm lưu', 'Both press save'),
+      dows: s.en ? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] : ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'], days,
+      calNote: L('Bấm vào một ngày để cho nghỉ. Tám buổi học tự dời theo lịch thứ Hai, Tư, Sáu.', 'Pick a day to make it a holiday. The eight lessons move along their Monday, Wednesday, Friday slots.') + (left ? L(' Còn thiếu ', ' Missing: ') + left + L(' buổi trong bốn tuần này.', '.') : '')
+    };
+  }
+}
+</script>
+</body>
+</html>
